@@ -1,0 +1,36 @@
+%YAML 1.2
+---
+nuime-version: "0.1"
+name: IshikoKAL
+targets:
+  - name: lib
+    labels:
+      - nuime:product
+      - nuime:code:static-library
+    input-groups:
+      - labels:
+          - nuime:code:cpp-source
+        base: ../../src
+        inputs: []
+        properties:
+          - name: nuime:code:cpp-user-include-directories
+            value: ../../include/Ishiko/KAL
+      - labels:
+          - nuime:code:cpp-header
+        base: ../../include/Ishiko
+        inputs: []
+    output-groups:
+      - base: ../../lib
+        outputs:
+          - name: ishiko_kal
+            filename:
+              prefix: lib
+              tags:
+                - axis: nuime:code:configuration
+                  values:
+                    debug: "-gd"
+                    release: ""
+                - axis: nuime:code:architecture
+                  values:
+                    x86: "-x86"
+                    x64: "-x64"
